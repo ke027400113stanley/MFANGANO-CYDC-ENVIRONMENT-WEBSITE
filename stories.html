@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inspirational Stories | MFANGANO CYDC</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: #f4f1ea; color: #2c3e50; line-height: 1.6; overflow-x: hidden; }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(20, 60, 50, 0.95); padding: 15px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+  }
+  .logo { color: #f4c430; font-size: 1.6rem; font-weight: bold; letter-spacing: 2px; }
+  .logo span { color: #fff; }
+  .nav-links { display: flex; gap: 25px; list-style: none; }
+  .nav-links a {
+    color: #fff; text-decoration: none; font-weight: 500;
+    transition: color 0.3s; position: relative;
+  }
+  .nav-links a:hover { color: #f4c430; }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -5px; left: 0;
+    width: 0; height: 2px; background: #f4c430; transition: width 0.3s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,40,30,0.55), rgba(0,40,30,0.75)),
+      url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600') center/cover;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; color: #fff; position: relative;
+  }
+  .hero-content { max-width: 900px; padding: 20px; animation: fadeUp 1.5s ease; }
+  .hero h1 {
+    font-size: 4rem; margin-bottom: 20px;
+    text-shadow: 3px 3px 10px rgba(0,0,0,0.7);
+  }
+  .hero h1 span { color: #f4c430; }
+  .hero p { font-size: 1.4rem; margin-bottom: 30px; font-style: italic; }
+  .hero-btn {
+    display: inline-block; padding: 15px 40px;
+    background: #f4c430; color: #1a3c32; text-decoration: none;
+    font-weight: bold; border-radius: 50px; font-size: 1.1rem;
+    transition: all 0.3s; box-shadow: 0 5px 20px rgba(244,196,48,0.5);
+  }
+  .hero-btn:hover { transform: translateY(-3px); background: #fff; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION STYLES */
+  section { padding: 80px 40px; }
+  .section-title {
+    text-align: center; font-size: 2.8rem; margin-bottom: 15px;
+    color: #1a3c32; position: relative;
+  }
+  .section-title::after {
+    content: ''; display: block; width: 80px; height: 4px;
+    background: #f4c430; margin: 15px auto;
+  }
+  .section-subtitle {
+    text-align: center; font-size: 1.2rem; color: #555;
+    max-width: 800px; margin: 0 auto 50px;
+  }
+
+  /* HISTORY SPLASH */
+  .history-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px; max-width: 1300px; margin: 0 auto;
+  }
+  .splash-card {
+    position: relative; height: 350px; border-radius: 15px;
+    overflow: hidden; cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .splash-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+  .splash-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s;
+  }
+  .splash-card:hover img { transform: scale(1.1); }
+  .splash-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    padding: 25px; color: #fff;
+  }
+  .splash-overlay h3 { font-size: 1.4rem; margin-bottom: 8px; color: #f4c430; }
+  .splash-overlay p { font-size: 0.95rem; }
+
+  /* ACTIONS */
+  .actions-section { background: linear-gradient(135deg, #1a3c32, #2d6a5a); color: #fff; }
+  .actions-section .section-title { color: #fff; }
+  .actions-section .section-title::after { background: #f4c430; }
+  .actions-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px; max-width: 1300px; margin: 0 auto;
+  }
+  .action-card {
+    background: rgba(255,255,255,0.1); padding: 35px 25px;
+    border-radius: 15px; text-align: center;
+    backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.3s;
+  }
+  .action-card:hover { background: rgba(244,196,48,0.2); transform: translateY(-5px); }
+  .action-card i { font-size: 3rem; color: #f4c430; margin-bottom: 15px; }
+  .action-card h3 { font-size: 1.4rem; margin-bottom: 12px; }
+
+  /* SLIDESHOW */
+  .slideshow-section { background: #fff; }
+  .slideshow-container {
+    max-width: 1100px; margin: 0 auto; position: relative;
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+  }
+  .slides { position: relative; height: 500px; }
+  .slide {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0; transition: opacity 1s ease;
+  }
+  .slide.active { opacity: 1; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; }
+  .slide-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    padding: 40px; color: #fff;
+  }
+  .slide-caption h3 { font-size: 2rem; color: #f4c430; margin-bottom: 10px; }
+  .slide-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(255,255,255,0.3); color: #fff; border: none;
+    width: 50px; height: 50px; border-radius: 50%; cursor: pointer;
+    font-size: 1.3rem; transition: all 0.3s;
+  }
+  .slide-btn:hover { background: #f4c430; color: #1a3c32; }
+  .prev-btn { left: 20px; }
+  .next-btn { right: 20px; }
+  .slide-dots {
+    position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 10px; z-index: 5;
+  }
+  .dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: rgba(255,255,255,0.5); cursor: pointer;
+    transition: background 0.3s;
+  }
+  .dot.active { background: #f4c430; }
+
+  /* VIDEO SECTION */
+  .video-section {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1529390079861-591de354faf5?w=1600') center/cover fixed;
+    color: #fff;
+  }
+  .video-section .section-title { color: #fff; }
+  .video-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px; max-width: 1300px; margin: 0 auto;
+  }
+  .video-card {
+    background: rgba(255,255,255,0.1); border-radius: 15px;
+    overflow: hidden; backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: transform 0.3s;
+  }
+  .video-card:hover { transform: translateY(-8px); }
+  .video-wrapper {
+    position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+  }
+  .video-wrapper iframe, .video-wrapper video {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+  }
+  .video-info { padding: 20px; }
+  .video-info h3 { color: #f4c430; margin-bottom: 8px; }
+
+  /* STORIES */
+  .stories-section { background: #f4f1ea; }
+  .stories-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px; max-width: 1300px; margin: 0 auto;
+  }
+  .story-card {
+    background: #fff; border-radius: 15px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: all 0.3s;
+  }
+  .story-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+  .story-card img { width: 100%; height: 220px; object-fit: cover; }
+  .story-content { padding: 25px; }
+  .story-content h3 { color: #1a3c32; margin-bottom: 10px; font-size: 1.3rem; }
+  .story-meta { color: #f4c430; font-weight: bold; margin-bottom: 10px; font-size: 0.9rem; }
+  .read-more {
+    display: inline-block; margin-top: 15px; color: #1a3c32;
+    font-weight: bold; text-decoration: none; border-bottom: 2px solid #f4c430;
+    transition: color 0.3s;
+  }
+  .read-more:hover { color: #f4c430; }
+
+  /* IMPACT STATS */
+  .impact-section {
+    background: linear-gradient(135deg, #f4c430, #e67e22);
+    color: #fff; text-align: center;
+  }
+  .impact-section .section-title { color: #fff; }
+  .impact-section .section-title::after { background: #fff; }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px; max-width: 1100px; margin: 0 auto;
+  }
+  .stat-item h2 { font-size: 3.5rem; margin-bottom: 10px; }
+  .stat-item p { font-size: 1.1rem; }
+
+  /* FOOTER */
+  footer {
+    background: linear-gradient(rgba(10,30,25,0.92), rgba(10,30,25,0.95)),
+      url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600') center/cover fixed;
+    color: #fff; padding: 70px 40px 20px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 40px; max-width: 1300px; margin: 0 auto 40px;
+  }
+  .footer-col h3 {
+    color: #f4c430; margin-bottom: 20px; font-size: 1.3rem;
+    padding-bottom: 10px; border-bottom: 2px solid #f4c430;
+  }
+  .footer-col p, .footer-col a {
+    color: #ddd; text-decoration: none; display: block;
+    margin-bottom: 10px; transition: color 0.3s;
+  }
+  .footer-col a:hover { color: #f4c430; padding-left: 5px; }
+  .social-icons { display: flex; gap: 15px; margin-top: 15px; flex-wrap: wrap; }
+  .social-icons a {
+    width: 45px; height: 45px; border-radius: 50%;
+    background: rgba(255,255,255,0.1); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 1.2rem; margin: 0; transition: all 0.3s;
+  }
+  .social-icons a:hover {
+    background: #f4c430; color: #1a3c32;
+    transform: translateY(-5px); padding-left: 0;
+  }
+  .newsletter input {
+    width: 100%; padding: 12px; margin-bottom: 10px;
+    border: none; border-radius: 5px; background: rgba(255,255,255,0.1);
+    color: #fff;
+  }
+  .newsletter input::placeholder { color: #aaa; }
+  .newsletter button {
+    width: 100%; padding: 12px; background: #f4c430;
+    color: #1a3c32; border: none; border-radius: 5px;
+    font-weight: bold; cursor: pointer; transition: background 0.3s;
+  }
+  .newsletter button:hover { background: #fff; }
+  .footer-bottom {
+    text-align: center; padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    color: #aaa; font-size: 0.9rem;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .hero p { font-size: 1.1rem; }
+    .section-title { font-size: 2rem; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .slides { height: 350px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="logo">MFANGANO <span>CYDC</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#history">History</a></li>
+    <li><a href="#actions">Our Actions</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#stories">Stories</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Inspiring <span>Stories</span> of Change</h1>
+    <p>"Empowering the youth of Mfangano Island through education, unity, and action — one story at a time."</p>
+    <a href="#history" class="hero-btn">Discover Our Journey</a>
+  </div>
+</section>
+
+<!-- HISTORY SECTION -->
+<section id="history">
+  <h2 class="section-title">Our History</h2>
+  <p class="section-subtitle">From a small gathering of passionate young people on the shores of Lake Victoria to a movement transforming lives across Mfangano Island — this is our story.</p>
+  <div class="history-grid">
+    <div class="splash-card">
+      <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=600" alt="Founding">
+      <div class="splash-overlay">
+        <h3>The Beginning (2010)</h3>
+        <p>A group of visionary youth came together with a dream to uplift their community.</p>
+      </div>
+    </div>
+    <div class="splash-card">
+      <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=600" alt="Growth">
+      <div class="splash-overlay">
+        <h3>Growing Roots (2013)</h3>
+        <p>Registered as a Community Youth Development Centre, expanding our reach.</p>
+      </div>
+    </div>
+    <div class="splash-card">
+      <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600" alt="Education">
+      <div class="splash-overlay">
+        <h3>Education First (2016)</h3>
+        <p>Launched scholarship programs and mentorship for over 200 students.</p>
+      </div>
+    </div>
+    <div class="splash-card">
+      <img src="https://images.unsplash.com/photo-1594708767771-a7502209ff51?w=600" alt="Community">
+      <div class="splash-overlay">
+        <h3>Community Unity (2019)</h3>
+        <p>Built partnerships with local schools, churches, and island leaders.</p>
+      </div>
+    </div>
+    <div class="splash-card">
+      <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=600" alt="Impact">
+      <div class="splash-overlay">
+        <h3>Island-Wide Impact (2022)</h3>
+        <p>Reached every village on Mfangano Island with youth programs.</p>
+      </div>
+    </div>
+    <div class="splash-card">
+      <img src="https://images.unsplash.com/photo-1529156069183-22c928e4b2a3?w=600" alt="Today">
+      <div class="splash-overlay">
+        <h3>Today & Beyond (2026)</h3>
+        <p>A beacon of hope, training the next generation of island leaders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIONS SECTION -->
+<section class="actions-section" id="actions">
+  <h2 class="section-title">Our Actions & Impact</h2>
+  <p class="section-subtitle" style="color:#eee;">We believe in action that transforms. Here are the pillars of our work.</p>
+  <div class="actions-grid">
+    <div class="action-card">
+      <i class="fas fa-graduation-cap"></i>
+      <h3>Education Support</h3>
+      <p>Providing scholarships, books, and mentorship to students across Mfangano Island.</p>
+    </div>
+    <div class="action-card">
+      <i class="fas fa-hand-holding-heart"></i>
+      <h3>Youth Empowerment</h3>
+      <p>Skills training, leadership programs, and entrepreneurship workshops for young people.</p>
+    </div>
+    <div class="action-card">
+      <i class="fas fa-heartbeat"></i>
+      <h3>Health & Wellbeing</h3>
+      <p>Health awareness campaigns, clean water projects, and mental health support.</p>
+    </div>
+    <div class="action-card">
+      <i class="fas fa-tree"></i>
+      <h3>Environmental Care</h3>
+      <p>Tree planting, beach cleanups, and sustainable farming education.</p>
+    </div>
+    <div class="action-card">
+      <i class="fas fa-futbol"></i>
+      <h3>Sports & Arts</h3>
+      <p>Football tournaments, music festivals, and cultural preservation events.</p>
+    </div>
+    <div class="action-card">
+      <i class="fas fa-users"></i>
+      <h3>Community Building</h3>
+      <p>Bringing families and villages together through dialogue and shared projects.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDESHOW 1: Youth in Action -->
+<section class="slideshow-section">
+  <h2 class="section-title">Youth in Action</h2>
+  <p class="section-subtitle">Moments that capture the spirit of our young changemakers.</p>
+  <div class="slideshow-container">
+    <div class="slides" id="slideshow1">
+      <div class="slide active">
+        <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=1200" alt="">
+        <div class="slide-caption">
+          <h3>Youth Leadership Training</h3>
+          <p>Young leaders learning the skills to transform their communities.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=1200" alt="">
+        <div class="slide-caption">
+          <h3>Community Outreach</h3>
+          <p>Reaching out to villages with love, hope, and practical help.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1200" alt="">
+        <div class="slide-caption">
+          <h3>Learning Together</h3>
+          <p>Education is the foundation of everything we do.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1594708767771-a7502209ff51?w=1200" alt="">
+        <div class="slide-caption">
+          <h3>United We Stand</h3>
+          <p>Together, the youth of Mfangano are unstoppable.</p>
+        </div>
+      </div>
+    </div>
+    <button class="slide-btn prev-btn" onclick="changeSlide('slideshow1', -1)"><i class="fas fa-chevron-left"></i></button>
+    <button class="slide-btn next-btn" onclick="changeSlide('slideshow1', 1)"><i class="fas fa-chevron-right"></i></button>
+    <div class="slide-dots" id="dots1"></div>
+  </div>
+</section>
+
+<!-- SLIDESHOW 2: Community Projects -->
+<section class="slideshow-section" style="background:#e8e3d7;">
+  <h2 class="section-title">Community Projects</h2>
+  <p class="section-subtitle">Real projects, real change — transforming Mfangano Island together.</p>
+  <div class="slideshow-container">
+    <div class="slides" id="slideshow2">
+      <div class="slide active">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1200" alt="">
+        <div class="slide-caption">
+          <h3>School Building Project</h3>
+          <p>Constructing classrooms where children can learn in safety and dignity.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1200" alt="">
+        <div class="slide-caption">
+          <h3>Clean Water Initiative</h3>
+          <p>Bringing clean, safe water to families across the island.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1200" alt="">
+        <div class="slide-caption">
+          <h3>Tree Planting Campaign</h3>
+          <p>Restoring our environment, one tree at a time.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1200" alt="">
+        <div class="slide-caption">
+          <h3>Health Outreach</h3>
+          <p>Free medical camps bringing care to remote villages.</p>
+        </div>
+      </div>
+    </div>
+    <button class="slide-btn prev-btn" onclick="changeSlide('slideshow2', -1)"><i class="fas fa-chevron-left"></i></button>
+    <button class="slide-btn next-btn" onclick="changeSlide('slideshow2', 1)"><i class="fas fa-chevron-right"></i></button>
+    <div class="slide-dots" id="dots2"></div>
+  </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<section class="video-section" id="videos">
+  <h2 class="section-title">Watch Our Stories</h2>
+  <p class="section-subtitle" style="color:#eee;">See the faces, hear the voices, and feel the heartbeat of MFANGANO CYDC.</p>
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Our Story" allowfullscreen></iframe>
+      </div>
+      <div class="video-info">
+        <h3>Our Journey So Far</h3>
+        <p>A look back at the milestones that shaped MFANGANO CYDC.</p>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/ScMzIvxBSi4" title="Youth Voices" allowfullscreen></iframe>
+      </div>
+      <div class="video-info">
+        <h3>Youth Voices of Mfangano</h3>
+        <p>Hear directly from the young people whose lives have been transformed.</p>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/LXb3EKWsInQ" title="Community Projects" allowfullscreen></iframe>
+      </div>
+      <div class="video-info">
+        <h3>Community in Motion</h3>
+        <p>Documenting the projects that are changing our island.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDESHOW 3: Events & Celebrations -->
+<section class="slideshow-section">
+  <h2 class="section-title">Events & Celebrations</h2>
+  <p class="section-subtitle">Joy, culture, and togetherness — the heartbeat of our community.</p>
+  <div class="slideshow-container">
+    <div class="slides" id="slideshow3">
+      <div class="slide active">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1200" alt="">
+        <div class="slide-caption">
+          <h3>Annual Youth Festival</h3>
+          <p>Celebrating talent, culture, and the spirit of Mfangano.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1200" alt="">
+        <div class="slide-caption">
+          <h3>Graduation Day</h3>
+          <p>Honoring our scholars as they step into brighter futures.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1200" alt="">
+        <div class="slide-caption">
+          <h3>Sports Tournament</h3>
+          <p>Uniting the island through the beautiful game.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1200" alt="">
+        <div class="slide-caption">
+          <h3>Cultural Night</h3>
+          <p>Preserving our heritage through music, dance, and storytelling.</p>
+        </div>
+      </div>
+    </div>
+    <button class="slide-btn prev-btn" onclick="changeSlide('slideshow3', -1)"><i class="fas fa-chevron-left"></i></button>
+    <button class="slide-btn next-btn" onclick="changeSlide('slideshow3', 1)"><i class="fas fa-chevron-right"></i></button>
+    <div class="slide-dots" id="dots3"></div>
+  </div>
+</section>
+
+<!-- STORIES SECTION -->
+<section class="stories-section" id="stories">
+  <h2 class="section-title">Inspirational Stories</h2>
+  <p class="section-subtitle">Real stories from real people — proof that small actions create big change.</p>
+  <div class="stories-grid">
+    <div class="story-card">
+      <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600" alt="">
+      <div class="story-content">
+        <div class="story-meta"><i class="fas fa-user"></i> Amina's Story</div>
+        <h3>From a Village Girl to a University Scholar</h3>
+        <p>Amina grew up in a fishing village with little hope of further education. Through CYDC's scholarship program, she is now studying medicine at the University of Nairobi.</p>
+        <a href="#" class="read-more">Read Full Story →</a>
+      </div>
+    </div>
+    <div class="story-card">
+      <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=600" alt="">
+      <div class="story-content">
+        <div class="story-meta"><i class="fas fa-user"></i> Ochieng's Journey</div>
+        <h3>Building a Business, Building a Future</h3>
+        <p>After attending CYDC's entrepreneurship training, Ochieng started a small fish farming business that now employs five other young people from his village.</p>
+        <a href="#" class="read-more">Read Full Story →</a>
+      </div>
+    </div>
+    <div class="story-card">
+      <img src="https://images.unsplash.com/photo-1594708767771-a7502209ff51?w=600" alt="">
+      <div class="story-content">
+        <div class="story-meta"><i class="fas fa-users"></i> The Mwanga Group</div>
+        <h3>A Village United by Clean Water</h3>
+        <p>When CYDC helped install a borehole in Mwanga village, it didn't just bring water — it brought hope, health, and a new sense of unity.</p>
+        <a href="#" class="read-more">Read Full Story →</a>
+      </div>
+    </div>
+    <div class="story-card">
+      <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=600" alt="">
+      <div class="story-content">
+        <div class="story-meta"><i class="fas fa-user"></i> Grace's Voice</div>
+        <h3>Finding Confidence Through Leadership</h3>
+        <p>Once too shy to speak in public, Grace joined CYDC's leadership program and today leads community dialogues across the island.</p>
+        <a href="#" class="read-more">Read Full Story →</a>
+      </div>
+    </div>
+    <div class="story-card">
+      <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=600" alt="">
+      <div class="story-content">
+        <div class="story-meta"><i class="fas fa-leaf"></i> Green Mfangano</div>
+        <h3>10,000 Trees and Counting</h3>
+        <p>Our environmental project has planted over 10,000 trees across the island, restoring soil and inspiring a new generation of eco-warriors.</p>
+        <a href="#" class="read-more">Read Full Story →</a>
+      </div>
+    </div>
+    <div class="story-card">
+      <img src="https://images.unsplash.com/photo-1529156069183-22c928e4b2a3?w=600" alt="">
+      <div class="story-content">
+        <div class="story-meta"><i class="fas fa-heart"></i> A Mother's Gratitude</div>
+        <h3>"You Gave Me Back My Son"</h3>
+        <p>Mama Atieno shares how CYDC's mentorship program helped her son turn away from trouble and find a purpose in life.</p>
+        <a href="#" class="read-more">Read Full Story →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT STATS -->
+<section class="impact-section">
+  <h2 class="section-title">Our Impact in Numbers</h2>
+  <div class="stats-grid">
+    <div class="stat-item"><h2>500+</h2><p>Youth Trained</p></div>
+    <div class="stat-item"><h2>200+</h2><p>Scholarships Awarded</p></div>
+    <div class="stat-item"><h2>10,000+</h2><p>Trees Planted</p></div>
+    <div class="stat-item"><h2>15</h2><p>Villages Reached</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h3><i class="fas fa-hands-helping"></i> MFANGANO CYDC</h3>
+      <p>Mfangano Community Youth Development Centre is a grassroots organization committed to empowering the youth of Mfangano Island through education, mentorship, and community action.</p>
+      <div class="social-icons">
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <a href="#home"><i class="fas fa-chevron-right"></i> Home</a>
+      <a href="#history"><i class="fas fa-chevron-right"></i> Our History</a>
+      <a href="#actions"><i class="fas fa-chevron-right"></i> Our Actions</a>
+      <a href="#videos"><i class="fas fa-chevron-right"></i> Videos</a>
+      <a href="#stories"><i class="fas fa-chevron-right"></i> Stories</a>
+      <a href="#"><i class="fas fa-chevron-right"></i> Donate</a>
+    </div>
+    <div class="footer-col">
+      <h3>Get Involved</h3>
+      <a href="#"><i class="fas fa-chevron-right"></i> Volunteer</a>
+      <a href="#"><i class="fas fa-chevron-right"></i> Partner With Us</a>
+      <a href="#"><i class="fas fa-chevron-right"></i> Sponsor a Child</a>
+      <a href="#"><i class="fas fa-chevron-right"></i> Careers</a>
+      <a href="#"><i class="fas fa-chevron-right"></i> Events</a>
+      <a href="#"><i class="fas fa-chevron-right"></i> Blog</a>
+    </div>
+    <div class="footer-col">
+      <h3>Contact & Newsletter</h3>
+      <p><i class="fas fa-map-marker-alt"></i> Mfangano Island, Lake Victoria, Kenya</p>
+      <p><i class="fas fa-phone"></i> +254 700 000 000</p>
+      <p><i class="fas fa-envelope"></i> info@mfanganocydc.org</p>
+      <div class="newsletter" style="margin-top:15px;">
+        <input type="email" placeholder="Your email address">
+        <button>Subscribe to Newsletter</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 MFANGANO CYDC — Empowering Youth, Transforming Communities. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // SLIDESHOW LOGIC
+  const slideshows = {
+    slideshow1: { current: 0, total: 4 },
+    slideshow2: { current: 0, total: 4 },
+    slideshow3: { current: 0, total: 4 }
+  };
+
+  function initDots() {
+    Object.keys(slideshows).forEach(id => {
+      const dotsContainer = document.getElementById(id.replace('slideshow', 'dots'));
+      if (!dotsContainer) return;
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < slideshows[id].total; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'dot' + (i === 0 ? ' active' : '');
+        dot.onclick = () => goToSlide(id, i);
+        dotsContainer.appendChild(dot);
+      }
+    });
+  }
+
+  function changeSlide(id, direction) {
+    const container = document.getElementById(id);
+    const slides = container.querySelectorAll('.slide');
+    slides[slideshows[id].current].classList.remove('active');
+    slideshows[id].current = (slideshows[id].current + direction + slides.length) % slides.length;
+    slides[slideshows[id].current].classList.add('active');
+    updateDots(id);
+  }
+
+  function goToSlide(id, index) {
+    const container = document.getElementById(id);
+    const slides = container.querySelectorAll('.slide');
+    slides[slideshows[id].current].classList.remove('active');
+    slideshows[id].current = index;
+    slides[slideshows[id].current].classList.add('active');
+    updateDots(id);
+  }
+
+  function updateDots(id) {
+    const dotsContainer = document.getElementById(id.replace('slideshow', 'dots'));
+    if (!dotsContainer) return;
+    const dots = dotsContainer.querySelectorAll('.dot');
+    dots.forEach((d, i) => d.classList.toggle('active', i === slideshows[id].current));
+  }
+
+  initDots();
+
+  // Auto-advance slideshows
+  setInterval(() => changeSlide('slideshow1', 1), 5000);
+  setInterval(() => changeSlide('slideshow2', 1), 6000);
+  setInterval(() => changeSlide('slideshow3', 1), 7000);
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Animate stats on scroll
+  const stats = document.querySelectorAll('.stat-item h2');
+  const animateStats = () => {
+    stats.forEach(stat => {
+      const target = parseInt(stat.innerText);
+      let count = 0;
+      const increment = target / 50;
+      const timer = setInterval(() => {
+        count += increment;
+        if (count >= target) {
+          stat.innerText = target + (stat.innerText.includes('+') ? '+' : '');
+          clearInterval(timer);
+        } else {
+          stat.innerText = Math.ceil(count) + (stat.innerText.includes('+') ? '+' : '');
+        }
+      }, 30);
+    });
+  };
+
+  let statsAnimated = false;
+  window.addEventListener('scroll', () => {
+    const impactSection = document.querySelector('.impact-section');
+    if (impactSection && !statsAnimated) {
+      const rect = impactSection.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        animateStats();
+        statsAnimated = true;
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

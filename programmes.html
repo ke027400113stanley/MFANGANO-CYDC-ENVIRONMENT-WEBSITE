@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFANGANO CYDC - Our Environmental Projects</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-green: #2d6a4f;
+            --light-green: #52b788;
+            --dark-green: #1b4332;
+            --accent: #95d5b2;
+            --earth-brown: #8b6f47;
+            --sky-blue: #a8dadc;
+            --white: #ffffff;
+            --light-bg: #f8fdf9;
+            --text-dark: #1a1a1a;
+            --text-gray: #555;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--white);
+        }
+
+        .logo-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-green);
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 75vh;
+            min-height: 500px;
+            background: linear-gradient(rgba(27, 67, 50, 0.7), rgba(45, 106, 79, 0.8)),
+                        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: 50px 50px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 2rem;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 0 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--dark-green);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--light-green), var(--primary-green));
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* Slideshow Section */
+        .slideshow-section {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .slideshow-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .slideshow {
+            position: relative;
+            height: 550px;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+            color: var(--white);
+            padding: 3rem 2.5rem 2rem;
+        }
+
+        .slide-caption h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .slide-caption p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .slide-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary-green);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-nav:hover {
+            background: var(--primary-green);
+            color: var(--white);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slide-nav.prev {
+            left: 20px;
+        }
+
+        .slide-nav.next {
+            right: 20px;
+        }
+
+        .slide-dots {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .dot.active {
+            background: var(--accent);
+            border-color: var(--white);
+            transform: scale(1.3);
+        }
+
+        /* Projects Gallery */
+        .projects-section {
+            padding: 5rem 5%;
+            background: var(--light-bg);
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.75rem;
+            background: var(--white);
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-green);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 106, 79, 0.3);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-media {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .project-media img,
+        .project-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-media img,
+        .project-card:hover .project-media video {
+            transform: scale(1.1);
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-green);
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .play-icon {
+            background: var(--primary-green);
+            color: var(--white);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            font-size: 1.3rem;
+            color: var(--dark-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .project-date {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .view-more {
+            color: var(--primary-green);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: gap 0.3s ease;
+        }
+
+        .view-more:hover {
+            gap: 0.6rem;
+        }
+
+        /* Videos Section */
+        .videos-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+            color: var(--white);
+        }
+
+        .videos-section .section-header h2 {
+            color: var(--white);
+        }
+
+        .videos-section .section-header h2::after {
+            background: linear-gradient(90deg, var(--accent), var(--white));
+        }
+
+        .videos-section .section-header p {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .video-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .video-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-info p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .impact-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: var(--light-bg);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .impact-card:hover {
+            border-color: var(--light-green);
+            transform: translateY(-5px);
+        }
+
+        .impact-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--white);
+            font-size: 2rem;
+        }
+
+        .impact-card h3 {
+            color: var(--dark-green);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 5%;
+            background: linear-gradient(rgba(27, 67, 50, 0.85), rgba(45, 106, 79, 0.85)),
+                        url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1600') center/cover;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: var(--dark-green);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            background: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Large Footer */
+        .footer {
+            background: linear-gradient(180deg, var(--dark-green) 0%, #0f2818 100%);
+            color: var(--white);
+            padding: 5rem 5% 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--light-green), var(--accent), var(--light-green));
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .footer-about .logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .social-links a {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--light-green);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--light-green);
+            border-radius: 2px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-info li i {
+            color: var(--light-green);
+            margin-top: 3px;
+        }
+
+        .newsletter-form {
+            margin-top: 1rem;
+        }
+
+        .newsletter-form p {
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .newsletter-input {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .newsletter-input input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            color: var(--white);
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input input:focus {
+            border-color: var(--light-green);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .newsletter-input input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .newsletter-input button {
+            padding: 0.75rem 1.5rem;
+            background: var(--light-green);
+            color: var(--white);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input button:hover {
+            background: var(--accent);
+            color: var(--dark-green);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-bottom-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero-content h2 {
+                font-size: 2.5rem;
+            }
+
+            .slideshow {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--dark-green);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .stat-item h3 {
+                font-size: 1.8rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .slideshow {
+                height: 350px;
+            }
+
+            .slide-caption h3 {
+                font-size: 1.3rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h2 {
+                font-size: 1.7rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>MFANGANO CYDC</h1>
+                    <p>Community Youth Development Centre</p>
+                </div>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects" class="active">Projects</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Our Environmental Projects</h2>
+            <p>Empowering the Mfangano Island community through sustainable environmental initiatives, conservation efforts, and youth-led green projects.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3>25+</h3>
+                    <p>Projects Completed</p>
+                </div>
+                <div class="stat-item">
+                    <h3>5,000+</h3>
+                    <p>Trees Planted</p>
+                </div>
+                <div class="stat-item">
+                    <h3>1,200+</h3>
+                    <p>Youth Engaged</p>
+                </div>
+                <div class="stat-item">
+                    <h3>15</h3>
+                    <p>Communities Reached</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Slideshow Section -->
+    <section class="slideshow-section">
+        <div class="section-header">
+            <h2>Featured Projects</h2>
+            <p>Explore our most impactful environmental initiatives through our featured project slideshow</p>
+        </div>
+        <div class="slideshow-container">
+            <div class="slideshow" id="slideshow">
+                <div class="slide active">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1400" alt="Tree Planting">
+                    <div class="slide-caption">
+                        <h3>Mfangano Reforestation Initiative</h3>
+                        <p>Planting over 5,000 indigenous trees to restore degraded landscapes and combat climate change on the island.</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1400" alt="Lake Conservation">
+                    <div class="slide-caption">
+                        <h3>Lake Victoria Shoreline Protection</h3>
+                        <p>Community-led efforts to protect Lake Victoria's shoreline from erosion and pollution through sustainable practices.</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1400" alt="Clean Energy">
+                    <div class="slide-caption">
+                        <h3>Youth Clean Energy Program</h3>
+                        <p>Training young people in solar energy installation and maintenance, creating green jobs while reducing carbon emissions.</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1400" alt="Organic Farming">
+                    <div class="slide-caption">
+                        <h3>Sustainable Agriculture Project</h3>
+                        <p>Empowering local farmers with organic farming techniques that preserve soil health and increase crop yields.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="slide-nav prev" onclick="changeSlide(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slide-nav next" onclick="changeSlide(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="slide-dots">
+                <span class="dot active" onclick="goToSlide(0)"></span>
+                <span class="dot" onclick="goToSlide(1)"></span>
+                <span class="dot" onclick="goToSlide(2)"></span>
+                <span class="dot" onclick="goToSlide(3)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Gallery Section -->
+    <section class="projects-section" id="projects">
+        <div class="section-header">
+            <h2>Project Gallery</h2>
+            <p>Browse through our collection of environmental projects, showcasing the dedication and impact of our community efforts</p>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterProjects('all')">All Projects</button>
+            <button class="filter-btn" onclick="filterProjects('conservation')">Conservation</button>
+            <button class="filter-btn" onclick="filterProjects('education')">Education</button>
+            <button class="filter-btn" onclick="filterProjects('energy')">Clean Energy</button>
+            <button class="filter-btn" onclick="filterProjects('agriculture')">Agriculture</button>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card" data-category="conservation">
+                <div class="project-media">
+                    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600" alt="Forest Conservation">
+                    <span class="project-badge">Conservation</span>
+                </div>
+                <div class="project-info">
+                    <h3>Indigenous Forest Restoration</h3>
+                    <p>Restoring native forest ecosystems through community-driven conservation efforts and seedling nurseries.</p>
+                    <div class="project-meta">
+                        <span class="project-date">
+                            <i class="far fa-calendar"></i> March 2026
+                        </span>
+                        <a href="#" class="view-more">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="education">
+                <div class="project-media">
+                    <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=600" alt="Environmental Education">
+                    <span class="project-badge">Education</span>
+                </div>
+                <div class="project-info">
+                    <h3>School Eco-Clubs Program</h3>
+                    <p>Establishing environmental clubs in local schools to educate and inspire the next generation of conservationists.</p>
+                    <div class="project-meta">
+                        <span class="project-date">
+                            <i class="far fa-calendar"></i> January 2026
+                        </span>
+                        <a href="#" class="view-more">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="energy">
+                <div class="project-media">
+                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600" alt="Solar Energy">
+                    <span class="project-badge">Clean Energy</span>
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3>Solar Power for Schools</h3>
+                    <p>Installing solar panels in rural schools to provide clean, reliable energy for learning and development.</p>
+                    <div class="project-meta">
+                        <span class="project-date">
+                            <i class="far fa-calendar"></i> November 2025
+                        </span>
+                        <a href="#" class="view-more">Watch Video <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="agriculture">
+                <div class="project-media">
+                    <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600" alt="Organic Farming">
+                    <span class="project-badge">Agriculture</span>
+                </div>
+                <div class="project-info">
+                    <h3>Organic Farming Training</h3>
+                    <p>Training local farmers in sustainable organic farming methods that improve yields while protecting the environment.</p>
+                    <div class="project-meta">
+                        <span class="project-date">
+                            <i class="far fa-calendar"></i> October 2025
+                        </span>
+                        <a href="#" class="view-more">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="conservation">
+                <div class="project-media">
+                    <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600" alt="Beach Cleanup">
+                    <span class="project-badge">Conservation</span>
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3>Lake Victoria Beach Cleanup</h3>
+                    <p>Organizing regular beach cleanup drives to protect aquatic ecosystems and promote environmental awareness.</p>
+                    <div class="project-meta">
+                        <span class="project-date">
+                            <i class="far fa-calendar"></i> September 2025
+                        </span>
+                        <a href="#" class="view-more">Watch Video <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="education">
+                <div class="project-media">
+                    <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=600" alt="Youth Training">
+                    <span class="project-badge">Education</span>
+                </div>
+                <div class="project-info">
+                    <h3>Youth Environmental Leadership</h3>
+                    <p>Empowering young leaders with skills and knowledge to drive environmental change in their communities.</p>
+                    <div class="project-meta">
+                        <span class="project-date">
+                            <i class="far fa-calendar"></i> August 2025
+                        </span>
+                        <a href="#" class="view-more">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="energy">
+                <div class="project-media">
+                    <img src="https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?w=600" alt="Biogas">
+                    <span class="project-badge">Clean Energy</span>
+                </div>
+                <div class="project-info">
+                    <h3>Biogas Digesters Initiative</h3>
+                    <p>Installing biogas systems in rural households to provide clean cooking fuel and reduce deforestation.</p>
+                    <div class="project-meta">
+                        <span class="project-date">
+                            <i class="far fa-calendar"></i> July 2025
+                        </span>
+                        <a href="#" class="view-more">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="agriculture">
+                <div class="project-media">
+                    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600" alt="Community Garden">
+                    <span class="project-badge">Agriculture</span>
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3>Community Food Gardens</h3>
+                    <p>Establishing community gardens that provide fresh produce while teaching sustainable farming practices.</p>
+                    <div class="project-meta">
+                        <span class="project-date">
+                            <i class="far fa-calendar"></i> June 2025
+                        </span>
+                        <a href="#" class="view-more">Watch Video <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="conservation">
+                <div class="project-media">
+                    <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600" alt="Wetland Protection">
+                    <span class="project-badge">Conservation</span>
+                </div>
+                <div class="project-info">
+                    <h3>Wetland Ecosystem Protection</h3>
+                    <p>Protecting vital wetland ecosystems that serve as natural water filters and wildlife habitats.</p>
+                    <div class="project-meta">
+                        <span class="project-date">
+                            <i class="far fa-calendar"></i> May 2025
+                        </span>
+                        <a href="#" class="view-more">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="videos-section">
+        <div class="section-header">
+            <h2>Project Videos</h2>
+            <p>Watch our projects in action through these documentary videos and project highlights</p>
+        </div>
+        <div class="videos-grid">
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <h3>Annual Tree Planting Campaign 2026</h3>
+                    <p>A look back at our most successful tree planting campaign to date.</p>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <h3>Youth Environmental Champions</h3>
+                    <p>Meet the young leaders driving environmental change on Mfangano Island.</p>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <h3>Lake Victoria Conservation Story</h3>
+                    <p>Our journey to protect one of Africa's most important freshwater ecosystems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section" id="impact">
+        <div class="section-header">
+            <h2>Our Impact</h2>
+            <p>Measurable results from our environmental projects across Mfangano Island</p>
+        </div>
+        <div class="impact-grid">
+            <div class="impact-card">
+                <div class="impact-icon">
+                    <i class="fas fa-tree"></i>
+                </div>
+                <h3>5,000+ Trees</h3>
+                <p>Indigenous trees planted across the island since 2020</p>
+            </div>
+            <div class="impact-card">
+                <div class="impact-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>1,200+ Youth</h3>
+                <p>Young people trained in environmental leadership</p>
+            </div>
+            <div class="impact-card">
+                <div class="impact-icon">
+                    <i class="fas fa-water"></i>
+                </div>
+                <h3>15 km Shoreline</h3>
+                <p>Lake Victoria shoreline protected and restored</p>
+            </div>
+            <div class="impact-card">
+                <div class="impact-icon">
+                    <i class="fas fa-solar-panel"></i>
+                </div>
+                <h3>50+ Solar Systems</h3>
+                <p>Clean energy installations in schools and homes</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Join Our Environmental Mission</h2>
+        <p>Be part of the change. Support our projects, volunteer your time, or partner with us to create a greener Mfangano Island.</p>
+        <a href="#contact" class="cta-button">Get Involved Today</a>
+    </section>
+
+    <!-- Large Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>MFANGANO CYDC</h1>
+                        <p>Community Youth Development Centre</p>
+                    </div>
+                </div>
+                <p>Mfangano CYDC is dedicated to empowering the youth of Mfangano Island through environmental conservation, sustainable development, and community-driven initiatives. Together, we're building a greener, healthier future for our island and beyond.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#projects"><i class="fas fa-chevron-right"></i> Projects</a></li>
+                    <li><a href="#impact"><i class="fas fa-chevron-right"></i> Our Impact</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Get Involved</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> News & Events</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Our Projects</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Tree Planting</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Clean Energy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Water Conservation</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Youth Training</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Organic Farming</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Beach Cleanups</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Mfangano Island, Lake Victoria, Homa Bay County, Kenya</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <span>+254 700 000 000</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>info@mfanganocydc.org</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        <span>Mon - Fri: 8:00 AM - 5:00 PM</span>
+                    </li>
+                </ul>
+                <div class="newsletter-form">
+                    <p>Subscribe to our newsletter for updates:</p>
+                    <div class="newsletter-input">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <p>&copy; 2026 MFANGANO CYDC. All Rights Reserved. | Building a Greener Future Together</p>
+                <ul class="footer-bottom-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Slideshow functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        function goToSlide(n) {
+            showSlide(n);
+        }
+
+        // Auto-advance slideshow
+        setInterval(() => {
+            changeSlide(1);
+        }, 5000);
+
+        // Filter projects
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeInUp 0.5s ease';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

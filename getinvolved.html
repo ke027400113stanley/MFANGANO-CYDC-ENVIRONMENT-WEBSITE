@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Involved | MFANGANO ENVIRONMENT</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-green: #1b4d3e;
+    --accent-gold: #d4a373;
+    --light-green: #e8f5e9;
+    --dark-text: #2c3e50;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Open Sans', sans-serif; color: var(--dark-text); background-color: #f9fbf9; line-height: 1.6; overflow-x: hidden; }
+  h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+  a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(27, 77, 62, 0.95); padding: 15px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15); backdrop-filter: blur(10px);
+  }
+  .logo { color: var(--white); font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; }
+  .logo span { color: var(--accent-gold); }
+  .nav-links { display: flex; gap: 30px; list-style: none; }
+  .nav-links a { color: var(--white); font-weight: 600; font-size: 0.95rem; position: relative; }
+  .nav-links a:hover { color: var(--accent-gold); }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+    background: var(--accent-gold); transition: width 0.3s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO SECTION */
+  .hero {
+    height: 100vh; min-height: 600px;
+    background: linear-gradient(rgba(15, 40, 30, 0.6), rgba(15, 40, 30, 0.7)),
+      url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1600') center/cover no-repeat fixed;
+    display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white);
+    padding: 0 20px;
+  }
+  .hero-content { max-width: 800px; animation: fadeInUp 1.2s ease; }
+  .hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; line-height: 1.2; }
+  .hero h1 span { color: var(--accent-gold); }
+  .hero p { font-size: 1.3rem; margin-bottom: 35px; opacity: 0.9; }
+  .hero-btn {
+    display: inline-block; padding: 16px 45px; background: var(--accent-gold);
+    color: var(--primary-green); font-weight: 700; border-radius: 50px;
+    font-size: 1.1rem; box-shadow: 0 8px 25px rgba(212, 163, 115, 0.4);
+  }
+  .hero-btn:hover { transform: translateY(-3px); background: var(--white); box-shadow: 0 12px 30px rgba(255,255,255,0.3); }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION STYLES */
+  section { padding: 90px 5%; }
+  .section-title {
+    text-align: center; font-size: 2.5rem; color: var(--primary-green);
+    margin-bottom: 15px; position: relative; display: inline-block; width: 100%;
+  }
+  .section-title::after {
+    content: ''; display: block; width: 70px; height: 4px; background: var(--accent-gold);
+    margin: 15px auto 0; border-radius: 2px;
+  }
+  .section-subtitle { text-align: center; color: #666; max-width: 700px; margin: 0 auto 50px; font-size: 1.1rem; }
+
+  /* WAYS TO GET INVOLVED CARDS */
+  .ways-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px; max-width: 1200px; margin: 0 auto;
+  }
+  .way-card {
+    background: var(--white); padding: 40px 30px; border-radius: 15px;
+    text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.4s ease; border-bottom: 4px solid transparent;
+  }
+  .way-card:hover { transform: translateY(-10px); border-bottom-color: var(--accent-gold); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+  .way-card i { font-size: 3rem; color: var(--primary-green); margin-bottom: 20px; }
+  .way-card h3 { font-size: 1.4rem; margin-bottom: 15px; color: var(--primary-green); }
+  .way-card p { color: #666; font-size: 0.95rem; }
+
+  /* SPLASH QUOTE CARDS (3 Images) */
+  .quotes-section { background: var(--light-green); }
+  .quotes-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; max-width: 1200px; margin: 0 auto;
+  }
+  .quote-card {
+    position: relative; height: 400px; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15); cursor: default;
+  }
+  .quote-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .quote-card:hover img { transform: scale(1.1); }
+  .quote-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0.1) 100%);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 30px; color: var(--white);
+  }
+  .quote-overlay i { font-size: 2rem; color: var(--accent-gold); margin-bottom: 15px; }
+  .quote-overlay blockquote { font-size: 1.2rem; font-style: italic; line-height: 1.5; margin-bottom: 15px; }
+  .quote-overlay cite { font-size: 0.95rem; color: var(--accent-gold); font-weight: 600; font-style: normal; }
+
+  /* CONTACT FORM SECTION */
+  .form-section { background: var(--white); }
+  .form-container {
+    max-width: 800px; margin: 0 auto; background: var(--light-green);
+    padding: 50px; border-radius: 20px; box-shadow: 0 15px 40px rgba(27, 77, 62, 0.1);
+  }
+  .form-group { margin-bottom: 25px; }
+  .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--primary-green); }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 14px 18px; border: 2px solid #d1e7dd; border-radius: 8px;
+    font-size: 1rem; font-family: 'Open Sans', sans-serif; transition: border-color 0.3s;
+    background: var(--white);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--primary-green);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .btn-group { display: flex; gap: 15px; margin-top: 10px; flex-wrap: wrap; }
+  .btn-submit {
+    flex: 1; padding: 16px; border: none; border-radius: 8px; font-weight: 700;
+    font-size: 1rem; cursor: pointer; transition: all 0.3s; display: flex;
+    align-items: center; justify-content: center; gap: 10px; min-width: 200px;
+  }
+  .btn-whatsapp { background: #25D366; color: var(--white); }
+  .btn-whatsapp:hover { background: #128C7E; transform: translateY(-2px); }
+  .btn-email { background: var(--primary-green); color: var(--white); }
+  .btn-email:hover { background: #143d30; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: linear-gradient(rgba(10, 30, 25, 0.93), rgba(10, 30, 25, 0.96)),
+      url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600') center/cover no-repeat fixed;
+    color: var(--white); padding: 80px 5% 30px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px;
+    max-width: 1300px; margin: 0 auto 50px;
+  }
+  .footer-col h3 {
+    color: var(--accent-gold); margin-bottom: 25px; font-size: 1.3rem;
+    padding-bottom: 10px; border-bottom: 2px solid rgba(212, 163, 115, 0.3);
+  }
+  .footer-col p { color: #ccc; margin-bottom: 15px; font-size: 0.95rem; }
+  .footer-col a {
+    color: #ccc; display: block; margin-bottom: 12px; font-size: 0.95rem;
+  }
+  .footer-col a:hover { color: var(--accent-gold); padding-left: 5px; }
+  .footer-col a i { margin-right: 8px; width: 20px; text-align: center; }
+  
+  .social-icons { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+  .social-icons a {
+    width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+    margin: 0; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.1);
+  }
+  .social-icons a:hover {
+    background: var(--accent-gold); color: var(--primary-green);
+    transform: translateY(-5px); border-color: var(--accent-gold); padding-left: 0;
+  }
+
+  .newsletter input {
+    width: 100%; padding: 14px; margin-bottom: 12px; border: none;
+    border-radius: 8px; background: rgba(255,255,255,0.1); color: var(--white);
+    font-size: 0.95rem;
+  }
+  .newsletter input::placeholder { color: #aaa; }
+  .newsletter button {
+    width: 100%; padding: 14px; background: var(--accent-gold); color: var(--primary-green);
+    border: none; border-radius: 8px; font-weight: 700; cursor: pointer;
+    transition: background 0.3s; font-size: 1rem;
+  }
+  .newsletter button:hover { background: var(--white); }
+
+  .footer-bottom {
+    text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1);
+    color: #888; font-size: 0.9rem; max-width: 1300px; margin: 0 auto;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 992px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 2.8rem; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; } /* Simplified for mobile, can add hamburger menu if needed */
+    .hero h1 { font-size: 2.2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+    .btn-group { flex-direction: column; }
+    .quote-card { height: 350px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="logo">MFANGANO <span>ENVIRONMENT</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#ways">Ways to Help</a></li>
+    <li><a href="#inspiration">Inspiration</a></li>
+    <li><a href="#contact">Take Action</a></li>
+  </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Be the Change <span>Mfangano</span> Needs</h1>
+    <p>Join a growing movement of eco-warriors, community leaders, and compassionate individuals dedicated to protecting Lake Victoria and empowering our island's future.</p>
+    <a href="#contact" class="hero-btn">Start Your Journey <i class="fas fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- WAYS TO GET INVOLVED -->
+<section id="ways">
+  <h2 class="section-title">Ways to Get Involved</h2>
+  <p class="section-subtitle">Whether you have time, resources, or a voice to share, there is a place for you in our mission.</p>
+  <div class="ways-grid">
+    <div class="way-card">
+      <i class="fas fa-hands-helping"></i>
+      <h3>Volunteer</h3>
+      <p>Join our tree-planting drives, beach cleanups, and community education workshops on the ground.</p>
+    </div>
+    <div class="way-card">
+      <i class="fas fa-donate"></i>
+      <h3>Donate</h3>
+      <p>Financial contributions help us buy tree seedlings, educational materials, and support local youth programs.</p>
+    </div>
+    <div class="way-card">
+      <i class="fas fa-handshake"></i>
+      <h3>Partner With Us</h3>
+      <p>Are you a business, NGO, or school? Let's collaborate on sustainable environmental projects.</p>
+    </div>
+    <div class="way-card">
+      <i class="fas fa-bullhorn"></i>
+      <h3>Advocate</h3>
+      <p>Use your voice. Share our mission on social media and inspire your network to care for our environment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INSPIRATIONAL SPLASH QUOTES (3 Images) -->
+<section class="quotes-section" id="inspiration">
+  <h2 class="section-title">Words That Move Us</h2>
+  <p class="section-subtitle">Let these truths remind us why our work on Mfangano Island matters every single day.</p>
+  <div class="quotes-grid">
+    <div class="quote-card">
+      <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800" alt="Nature">
+      <div class="quote-overlay">
+        <i class="fas fa-quote-left"></i>
+        <blockquote>"The Earth is what we all have in common. Protecting it is not a choice, but a duty we owe to the next generation."</blockquote>
+        <cite>— Wendell Berry</cite>
+      </div>
+    </div>
+    <div class="quote-card">
+      <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=800" alt="Lake Victoria">
+      <div class="quote-overlay">
+        <i class="fas fa-quote-left"></i>
+        <blockquote>"We do not inherit the earth from our ancestors; we borrow it from our children. Let us return it cleaner than we found it."</blockquote>
+        <cite>— Native American Proverb</cite>
+      </div>
+    </div>
+    <div class="quote-card">
+      <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800" alt="Community Action">
+      <div class="quote-overlay">
+        <i class="fas fa-quote-left"></i>
+        <blockquote>"The greatest threat to our planet is the belief that someone else will save it. Action starts with you, right here, right now."</blockquote>
+        <cite>— Robert Swan</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / ACTION FORM -->
+<section class="form-section" id="contact">
+  <h2 class="section-title">Take Action Today</h2>
+  <p class="section-subtitle">Fill out the form below. Choose to send your message directly to our team via WhatsApp or Email.</p>
+  
+  <div class="form-container">
+    <form id="involvementForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" required placeholder="e.g., Stanley Ochieng">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" required placeholder="e.g., 0712345678">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" required placeholder="e.g., yourname@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="interest">How would you like to help? *</label>
+        <select id="interest" required>
+          <option value="" disabled selected>Select an option...</option>
+          <option value="Volunteering">Volunteering (Tree planting, cleanups, etc.)</option>
+          <option value="Donation">Making a Donation</option>
+          <option value="Partnership">Organizational Partnership</option>
+          <option value="Advocacy">Spreading the Word / Advocacy</option>
+          <option value="Other">Other (Please specify in message)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Your Message *</label>
+        <textarea id="message" rows="5" required placeholder="Tell us a bit about yourself and how you'd like to get involved..."></textarea>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn-submit btn-whatsapp" onclick="sendViaWhatsApp()">
+          <i class="fab fa-whatsapp"></i> Send via WhatsApp
+        </button>
+        <button type="button" class="btn-submit btn-email" onclick="sendViaEmail()">
+          <i class="fas fa-envelope"></i> Send via Email
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- LARGE FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h3><i class="fas fa-leaf"></i> MFANGANO ENVIRONMENT</h3>
+      <p>We are a community-driven initiative dedicated to the conservation of Lake Victoria's ecosystem, promoting sustainable livelihoods, and empowering the youth of Mfangano Island through environmental action.</p>
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com" target="_blank" title="Twitter / X"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/254798708042" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://youtube.com" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <a href="#home"><i class="fas fa-chevron-right"></i> Home</a>
+      <a href="#ways"><i class="fas fa-chevron-right"></i> Ways to Help</a>
+      <a href="#inspiration"><i class="fas fa-chevron-right"></i> Inspiration</a>
+      <a href="#contact"><i class="fas fa-chevron-right"></i> Contact Us</a>
+      <a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Our Projects</h3>
+      <a href="#"><i class="fas fa-chevron-right"></i> Tree Planting</a>
+      <a href="#"><i class="fas fa-chevron-right"></i> Lake Cleanup</a>
+      <a href="#"><i class="fas fa-chevron-right"></i> Youth Education</a>
+      <a href="#"><i class="fas fa-chevron-right"></i> Sustainable Farming</a>
+      <a href="#"><i class="fas fa-chevron-right"></i> Wildlife Protection</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Stay Connected</h3>
+      <p><i class="fas fa-map-marker-alt"></i> Mfangano Island, Lake Victoria, Kenya</p>
+      <p><i class="fas fa-phone"></i> +254 798 708 042</p>
+      <p><i class="fas fa-envelope"></i> ke027400113stanley@gmail.com</p>
+      
+      <div class="newsletter" style="margin-top: 20px;">
+        <input type="email" placeholder="Enter your email for updates">
+        <button>Subscribe to Newsletter</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 MFANGANO ENVIRONMENT. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent-gold);"></i> for the Island.</p>
+  </div>
+</footer>
+
+<!-- JAVASCRIPT FOR FORM HANDLING -->
+<script>
+  function getFormData() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const interest = document.getElementById('interest').value;
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !phone || !email || !interest || !message) {
+      alert("Please fill in all required fields before sending.");
+      return null;
+    }
+
+    return { name, phone, email, interest, message };
+  }
+
+  function sendViaWhatsApp() {
+    const data = getFormData();
+    if (!data) return;
+
+    const text = `*NEW GET INVOLVED INQUIRY*%0A%0A` +
+                 `*Name:* ${data.name}%0A` +
+                 `*Phone:* ${data.phone}%0A` +
+                 `*Email:* ${data.email}%0A` +
+                 `*Interest:* ${data.interest}%0A` +
+                 `*Message:* ${data.message}`;
+
+    // WhatsApp API link (using Kenyan country code 254, dropping the leading 0)
+    const waNumber = "254798708042"; 
+    const url = `https://wa.me/${waNumber}?text=${text}`;
+    
+    window.open(url, '_blank');
+  }
+
+  function sendViaEmail() {
+    const data = getFormData();
+    if (!data) return;
+
+    const subject = `Get Involved Inquiry: ${data.interest} - ${data.name}`;
+    const body = `Hello MFANGANO ENVIRONMENT Team,%0A%0A` +
+                 `I would like to get involved with your initiatives.%0A%0A` +
+                 `--- DETAILS ---%0A` +
+                 `Name: ${data.name}%0A` +
+                 `Phone: ${data.phone}%0A` +
+                 `Email: ${data.email}%0A` +
+                 `Area of Interest: ${data.interest}%0A%0A` +
+                 `Message:%0A${data.message}%0A%0A` +
+                 `Looking forward to hearing from you.%0A` +
+                 `Best regards,%0A${data.name}`;
+
+    const mailtoLink = `mailto:ke027400113stanley@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    
+    window.location.href = mailtoLink;
+  }
+
+  // Smooth scrolling for navigation links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
