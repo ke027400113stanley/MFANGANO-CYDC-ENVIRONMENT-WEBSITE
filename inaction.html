@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Us In Action | Mfangano CYDC Environment Champions</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+:root{--green:#1a7a3a;--green2:#0f4d24;--light:#2ecc71;--cream:#f6fdf8;--dark:#0b2312;--yellow:#f1c40f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--cream);color:#1a2e1e;overflow-x:hidden}
+
+/* SIDE NAV */
+#sideNav{
+  position:fixed;left:0;top:0;bottom:0;width:280px;background:linear-gradient(180deg,var(--green2) 0%, #08210f 100%);
+  z-index:1000;padding:28px 20px;display:flex;flex-direction:column;transition:.35s;box-shadow:10px 0 40px rgba(0,0,0,.25)
+}
+#sideNav .brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:800;font-size:1.2rem;margin-bottom:30px}
+#sideNav .brand i{width:44px;height:44px;background:var(--light);color:var(--green2);display:grid;place-items:center;border-radius:12px;font-size:1.4rem}
+#sideNav .brand span small{display:block;font-weight:400;font-size:.75rem;color:#a8d5b5;letter-spacing:1px}
+.nav-links{list-style:none;flex:1}
+.nav-links li{margin:6px 0}
+.nav-links a{display:flex;align-items:center;gap:12px;color:#c8e8d0;padding:12px 16px;border-radius:12px;transition:.25s;font-weight:500}
+.nav-links a:hover,.nav-links a.active{background:rgba(46,204,113,.15);color:#fff;transform:translateX(6px)}
+.nav-links a.active{background:var(--green);box-shadow:0 6px 20px rgba(46,204,113,.3)}
+.nav-footer{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;color:#7fb58e;font-size:.8rem}
+#closeNav{display:none}
+#openNav{position:fixed;top:18px;left:18px;z-index:999;background:var(--green2);color:#fff;width:48px;height:48px;border:none;border-radius:12px;display:none;place-items:center;font-size:1.2rem;cursor:pointer}
+
+/* MAIN */
+#main{margin-left:280px;min-height:100vh}
+
+/* HERO with BG Image */
+.hero{
+  position:relative;min-height:85vh;display:flex;align-items:center;padding:80px 6%;
+  background: linear-gradient(90deg, rgba(7,33,15,.92) 0%, rgba(7,33,15,.55) 60%, rgba(7,33,15,.2) 100%),
+  url('20261030_163552.jpg') center/cover;
+  color:#fff;overflow:hidden
+}
+.hero-content{max-width:650px;position:relative;z-index:2}
+.badge{display:inline-flex;gap:8px;background:rgba(46,204,113,.2);border:1px solid rgba(46,204,113,.3);padding:6px 18px;border-radius:30px;color:#8ef0b0;font-size:.8rem;letter-spacing:1px;margin-bottom:18px}
+.hero h1{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.05;font-weight:900;margin-bottom:14px}
+.hero h1 span{color:var(--light)}
+.hero p{font-size:1.15rem;color:#d6f0dc;margin-bottom:26px;font-weight:300}
+.hero-stats{display:flex;gap:24px;margin-top:20px}
+.h-stat strong{display:block;font-size:1.8rem;color:var(--light)} .h-stat span{font-size:.85rem;color:#a8d5b5}
+.btn{padding:13px 28px;border-radius:50px;border:none;font-weight:700;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;gap:8px}
+.btn-green{background:var(--light);color:var(--green2);box-shadow:0 8px 24px rgba(46,204,113,.35)} .btn-green:hover{transform:translateY(-3px)}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3)} .btn-outline:hover{border-color:var(--light);background:rgba(255,255,255,.08)}
+
+/* GALLERY */
+.section{padding:70px 6%}
+.section-head{text-align:center;max-width:720px;margin:0 auto 36px}
+.eyebrow{color:var(--green);font-weight:800;letter-spacing:2px;font-size:.8rem;text-transform:uppercase}
+.title{font-size:2.3rem;font-weight:800;color:var(--dark);margin:8px 0}
+.divider{width:60px;height:4px;background:linear-gradient(90deg,var(--green),var(--light));margin:12px auto;border-radius:4px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.g-card{position:relative;border-radius:18px;overflow:hidden;height:320px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.1);group}
+.g-card img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.g-card:hover img{transform:scale(1.1)}
+.g-card .overlay{position:absolute;inset:0;background:linear-gradient(0deg, rgba(0,0,0,.8) 0%, transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff}
+.g-card .overlay h4{font-size:1.15rem} .g-card .overlay p{font-size:.85rem;opacity:.8}
+.g-card .tag{position:absolute;top:14px;left:14px;background:var(--light);color:var(--green2);padding:5px 12px;border-radius:20px;font-size:.75rem;font-weight:700}
+
+/* TESTIMONIES - VIDEO + AUDIO */
+.testimony-section{background:linear-gradient(135deg,#0f4d24,#1a7a3a);color:#fff;position:relative;overflow:hidden}
+.testimony-section::before{content:'';position:absolute;inset:0;background:url('https://www.transparenttextures.com/patterns/cubes.png');opacity:.06}
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px;margin-top:20px;position:relative;z-index:2}
+.t-card{background:rgba(255,255,255,.07);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:0;overflow:hidden;transition:.3s}
+.t-card:hover{transform:translateY(-8px);background:rgba(255,255,255,.11)}
+.t-video{position:relative;height:210px;background:#000}
+.t-video video,.t-video iframe{width:100%;height:100%;object-fit:cover;border:none}
+.play-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;background:rgba(46,204,113,.9);border-radius:50%;display:grid;place-items:center;font-size:1.3rem;color:#fff;pointer-events:none}
+.t-body{padding:20px}
+.t-body h4{font-size:1.1rem;margin-bottom:4px} .t-body .role{color:#8ef0b0;font-size:.85rem;margin-bottom:10px;display:block}
+.t-body p{font-size:.92rem;color:#d6f0dc;line-height:1.5}
+.audio-bar{margin-top:14px;background:rgba(0,0,0,.3);border-radius:30px;padding:8px 14px;display:flex;align-items:center;gap:10px}
+.audio-bar button{width:36px;height:36px;border-radius:50%;border:none;background:var(--light);color:var(--green2);cursor:pointer;display:grid;place-items:center}
+.audio-bar span{font-size:.8rem;flex:1}
+
+/* IMPACT */
+.impact{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;margin-top:30px}
+.impact div{background:#fff;border-radius:16px;padding:24px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+.impact strong{font-size:2rem;color:var(--green);display:block}
+
+/* FOOTER */
+footer{background:#06140a;color:#a8d5b5;padding:50px 6% 20px;margin-top:40px}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-bottom:30px}
+.f-grid h4{color:#fff;margin-bottom:12px}
+.socials{display:flex;gap:10px;margin-top:12px}
+.socials a{width:40px;height:40px;display:grid;place-items:center;background:rgba(255,255,255,.08);border-radius:50%;color:#fff;transition:.25s}
+.socials a:hover{background:var(--light);color:var(--green2);transform:translateY(-3px)}
+.f-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:16px;text-align:center;font-size:.85rem;color:#6a9a76}
+
+/* CHATBOT */
+#chatBtn{position:fixed;bottom:24px;right:24px;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--light),var(--green));color:#fff;border:none;font-size:1.6rem;box-shadow:0 10px 30px rgba(46,204,113,.4);cursor:pointer;z-index:1001;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,204,113,.6)}70%{box-shadow:0 0 0 18px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+#chatBox{position:fixed;bottom:100px;right:24px;width:360px;max-width:90vw;height:460px;background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.2);display:none;flex-direction:column;overflow:hidden;z-index:1001}
+#chatBox.open{display:flex}
+.chat-head{background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.chat-body{flex:1;padding:16px;overflow-y:auto;background:#f6fdf8;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:80%;padding:10px 14px;border-radius:16px;font-size:.9rem;line-height:1.4}
+.msg.bot{background:#e8f8ed;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:var(--green);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-foot{display:flex;gap:8px;padding:12px;border-top:1px solid #e6efe8}
+.chat-foot input{flex:1;padding:10px 16px;border-radius:30px;border:1px solid #cfe8d5;outline:none}
+.chat-foot button{background:var(--green);color:#fff;border:none;width:42px;height:42px;border-radius:50%;cursor:pointer}
+
+/* LIGHTBOX */
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:2000;padding:20px}
+#lightbox.open{display:grid} #lightbox img{max-width:90%;max-height:85vh;border-radius:16px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  #sideNav{transform:translateX(-100%)} #sideNav.open{transform:translateX(0)}
+  #main{margin-left:0} #openNav{display:grid} #closeNav{display:block;background:rgba(255,255,255,.1);border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;margin-left:auto;margin-bottom:10px}
+  .f-grid{grid-template-columns:1fr} .impact{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<button id="openNav"><i class="fa-solid fa-bars"></i></button>
+
+<nav id="sideNav">
+  <button id="closeNav"><i class="fa-solid fa-xmark"></i></button>
+  <div class="brand"><i class="fa-solid fa-leaf"></i> <span>Mfangano CYDC<small>ENVIRONMENT CHAMPIONS</small></span></div>
+  <ul class="nav-links">
+    <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+    <li><a href="about.html"><i class="fa-solid fa-users"></i> About Us</a></li>
+    <li><a href="us-in-action.html" class="active"><i class="fa-solid fa-seedling"></i> Us In Action</a></li>
+    <li><a href="projects.html"><i class="fa-solid fa-tree"></i> Projects</a></li>
+    <li><a href="gallery.html"><i class="fa-solid fa-images"></i> Gallery</a></li>
+    <li><a href="events.html"><i class="fa-solid fa-calendar"></i> Events</a></li>
+    <li><a href="contacts.html"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+    <li><a href="donate.html" style="margin-top:12px;background:#f1c40f;color:#0f4d24;justify-content:center;font-weight:800"><i class="fa-solid fa-heart"></i> Donate</a></li>
+  </ul>
+  <div class="nav-footer">🌍 Mfangano Island, Lake Victoria<br>Champions of a Greener Future</div>
+</nav>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge"><i class="fa-solid fa-earth-africa"></i> US IN ACTION • MFANGANO CYDC</div>
+      <h1>We Don't Just Talk Green, <span>We Live It</span></h1>
+      <p>Meet the young Environment Champions of Mfangano Island — restoring forests, cleaning Lake Victoria, and transforming lives through action.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-green" href="#gallery"><i class="fa-solid fa-play"></i> See Our Work</a>
+        <a class="btn btn-outline" href="#testimonies"><i class="fa-solid fa-microphone"></i> Hear Stories</a>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat"><strong>5000+</strong><span>Trees Planted</span></div>
+        <div class="h-stat"><strong>120</strong><span>Youth Champions</span></div>
+        <div class="h-stat"><strong>12</strong><span>Beaches Cleaned</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="section-head">
+      <span class="eyebrow">In The Field</span>
+      <h2 class="title">Us In Action</h2>
+      <div class="divider"></div>
+      <p style="color:#5a7d62">Real photos, real impact. Every picture is a story of hope from Mfangano Island.</p>
+    </div>
+
+    <div class="gallery">
+      <div class="g-card" onclick="openLight('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=1200')">
+        <span class="tag">Reforestation</span>
+        <img src="20261030_163848.jpg" alt="">
+        <div class="overlay"><h4>Tree Nursery Establishment</h4><p>Youth preparing 10k seedlings at Sena</p></div>
+      </div>
+      <div class="g-card" onclick="openLight('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200')">
+        <span class="tag">Lake Clean-Up</span>
+        <img src="20261030_171008.jpg" alt="">
+        <div class="overlay"><h4>Lake Victoria Beach Clean</h4><p>Removing plastics with fisherfolk</p></div>
+      </div>
+      <div class="g-card" onclick="openLight('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=1200')">
+        <span class="tag">Community</span>
+        <img src="20261030_163544.jpg" alt="">
+        <div class="overlay"><h4>School Climate Clubs</h4><p>Teaching pupils to be champions</p></div>
+      </div>
+      <div class="g-card" onclick="openLight('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200')">
+        <span class="tag">Agroforestry</span>
+        <img src="20261030_163330.jpg" alt="">
+        <div class="overlay"><h4>Kitchen Gardens & Fruit Trees</h4><p>For food security and shade</p></div>
+      </div>
+      <div class="g-card" onclick="openLight('https://images.unsplash.com/photo-1518837695005-2083093ee35f?q=80&w=1200')">
+        <span class="tag">Recycling</span>
+        <img src="20261030_163421.jpg" alt="">
+        <div class="overlay"><h4>Plastic to Art</h4><p>Turning waste into income</p></div>
+      </div>
+      <div class="g-card" onclick="openLight('https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=1200')">
+        <span class="tag">Advocacy</span>
+        <img src="20260422_162512.jpg" alt="">
+        <div class="overlay"><h4>Youth Green March</h4><p>Walking for climate justice</p></div>
+      </div>
+    </div>
+
+    <div class="impact">
+      <div><strong>5000+</strong><span>Trees Growing</span></div>
+      <div><strong>3.2 Tons</strong><span>Plastic Collected</span></div>
+      <div><strong>8 Schools</strong><span>Reached</span></div>
+      <div><strong>200+</strong><span>Families Impacted</span></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIES VIDEO + AUDIO -->
+  <section class="section testimony-section" id="testimonies">
+    <div class="section-head">
+      <span class="eyebrow" style="color:#8ef0b0">Transformed Lives</span>
+      <h2 class="title" style="color:#fff">Voices of Change</h2>
+      <div class="divider" style="background:#8ef0b0"></div>
+      <p style="color:#c8e8d0">Watch, listen, and feel how environmental work changed these champions forever. Each video has audio you can listen to like a podcast.</p>
+    </div>
+
+    <div class="test-grid">
+      <!-- 1 -->
+      <div class="t-card">
+        <div class="t-video">
+          <video poster="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=600" controls>
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="t-body">
+          <h4>Atieno Grace, 19</h4><span class="role">Ex fisher - Now Nursery Manager, Sena</span>
+          <p>"I used to cut trees for charcoal. After CYDC training, I now manage 5000 seedlings and employ 3 other girls. My life changed from destroying to healing."</p>
+          <div class="audio-bar">
+            <button onclick="toggleAudio(this,'audio1')"><i class="fa-solid fa-play"></i></button>
+            <span>Listen to audio story • 1:24</span>
+            <audio id="audio1" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+          </div>
+        </div>
+      </div>
+      <!-- 2 -->
+      <div class="t-card">
+        <div class="t-video">
+          <video poster="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600" controls>
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="t-body">
+          <h4>Otieno Mark, 22</h4><span class="role">Beach Cleaner turned Eco-Artist</span>
+          <p>"Lake was dying. We collected 800kg of plastic in one month. Now I make boats and jewelry from it. The lake pays me back."</p>
+          <div class="audio-bar">
+            <button onclick="toggleAudio(this,'audio2')"><i class="fa-solid fa-play"></i></button>
+            <span>Listen to his journey • 2:10</span>
+            <audio id="audio2" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+          </div>
+        </div>
+      </div>
+      <!-- 3 -->
+      <div class="t-card">
+        <div class="t-video">
+          <video poster="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=600" controls>
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="t-body">
+          <h4>Mama Awino, 45</h4><span class="role">Farmer - Mfangano Central</span>
+          <p>"CYDC champions gave my farm 30 fruit trees. Now my children eat and I sell mangoes. They didn't just plant trees, they planted hope in my home."</p>
+          <div class="audio-bar">
+            <button onclick="toggleAudio(this,'audio3')"><i class="fa-solid fa-play"></i></button>
+            <span>Listen • 1:05</span>
+            <audio id="audio3" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-grid">
+      <div>
+        <h4><i class="fa-solid fa-leaf"></i> Mfangano CYDC Environment Champions</h4>
+        <p>Youth-led movement restoring Mfangano Island ecosystem through action, education, and enterprise. Part of Mfangano Central SDA & Community Development.</p>
+        <div class="socials">
+          <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://youtube.com" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://twitter.com" target="_blank" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://tiktok.com" target="_blank" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="https://wa.me/254712345678" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="index.html">Home</a><br><a href="about.html">About Champions</a><br><a href="projects.html">Our Projects</a><br><a href="donate.html">Support Us</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>📍 Mfangano Island, Homa Bay<br>📞 +254 712 345 678<br>✉️ cydc@mfangano.org<br>🕘 Mon-Sat 8AM - 5PM</p>
+      </div>
+    </div>
+    <div class="f-bottom">© 2026 Mfangano CYDC Environment Champions • Built with 💚 for the Planet • Lake Victoria, Kenya</div>
+  </footer>
+</main>
+
+<!-- CHATBOT -->
+<button id="chatBtn"><i class="fa-solid fa-leaf"></i></button>
+<div id="chatBox">
+  <div class="chat-head"><span><i class="fa-solid fa-robot"></i> EcoBot - Mfangano Champion</span><button onclick="toggleChat()" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="chat-body" id="chatBody">
+    <div class="msg bot">Jambo! 🌱 I'm EcoBot. Ask me about tree planting, beach cleanups, or how to join CYDC Champions!</div>
+  </div>
+  <div class="chat-foot">
+    <input id="chatInput" placeholder="Ask about our work...">
+    <button onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<div id="lightbox" onclick="this.classList.remove('open')"><img id="lightImg" src=""></div>
+
+<script>
+// SIDENAV
+const sideNav=document.getElementById('sideNav'), openBtn=document.getElementById('openNav'), closeBtn=document.getElementById('closeNav');
+openBtn.onclick=()=>sideNav.classList.add('open'); closeBtn.onclick=()=>sideNav.classList.remove('open');
+
+// LIGHTBOX
+function openLight(src){document.getElementById('lightImg').src=src;document.getElementById('lightbox').classList.add('open')}
+
+// AUDIO TOGGLE
+function toggleAudio(btn,id){
+  const aud=document.getElementById(id), icon=btn.querySelector('i');
+  document.querySelectorAll('audio').forEach(a=>{if(a.id!==id){a.pause();a.currentTime=0}});
+  document.querySelectorAll('.audio-bar i').forEach(i=>{i.className='fa-solid fa-play'});
+  if(aud.paused){aud.play();icon.className='fa-solid fa-pause'} else {aud.pause();icon.className='fa-solid fa-play'}
+  aud.onended=()=>icon.className='fa-solid fa-play';
+}
+
+// CHATBOT
+const chatBox=document.getElementById('chatBox'), chatBody=document.getElementById('chatBody'), chatInput=document.getElementById('chatInput');
+document.getElementById('chatBtn').onclick=toggleChat;
+function toggleChat(){chatBox.classList.toggle('open')}
+function sendChat(){
+  const txt=chatInput.value.trim(); if(!txt) return;
+  addMsg(txt,'user'); chatInput.value='';
+  setTimeout(()=>{addMsg(botReply(txt),'bot')},600);
+}
+function addMsg(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight}
+function botReply(q){
+  q=q.toLowerCase();
+  if(q.includes('join')||q.includes('member')) return "To join Champions: Visit our office at Mfangano Central or WhatsApp +254712345678. We train every Saturday 9AM!";
+  if(q.includes('tree')||q.includes('plant')) return "We have planted 5000+ trees! Our nursery at Sena has mango, grevillea & indigenous trees. You can adopt a tree for KES 100.";
+  if(q.includes('plastic')||q.includes('beach')||q.includes('lake')) return "Every last Saturday we clean Lake Victoria beaches. 3.2 tons collected so far! Join us - gloves provided.";
+  if(q.includes('donate')||q.includes('support')) return "Asante! You can support via M-Pesa Paybill or donate seedlings. Contact us for details.";
+  return "Great question! 🌱 Our champions focus on: 1) Reforestation 2) Lake cleanup 3) Climate education. What would you like to know more about?";
+}
+chatInput.addEventListener('keydown',e=>{if(e.key==='Enter') sendChat()});
+console.log('🌿 Mfangano CYDC - Us In Action loaded');
+</script>
+</body>
+</html>

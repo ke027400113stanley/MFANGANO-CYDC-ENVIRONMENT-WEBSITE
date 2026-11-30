@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gallery | Mfangano CYDC Environmental</title>
+<style>
+  /* ---------- RESET & BASE ---------- */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root{
+    --forest:#2d5016;
+    --leaf:#4a7c2e;
+    --lime:#7ab04a;
+    --earth:#8b6f47;
+    --sand:#d4a574;
+    --cream:#f5f1e8;
+    --sky:#87ceeb;
+    --ink:#1f2a1a;
+    --shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI', Tahoma, sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  /* ---------- NAVBAR ---------- */
+  nav{
+    position:fixed; top:0; left:0; width:100%;
+    background:rgba(45,80,22,.95);
+    backdrop-filter:blur(8px);
+    padding:15px 40px;
+    display:flex; justify-content:space-between; align-items:center;
+    z-index:1000;
+    box-shadow:0 2px 15px rgba(0,0,0,.2);
+    transition: padding 0.3s ease;
+  }
+  nav.scrolled { padding: 10px 40px; background: rgba(45,80,22,0.98); }
+  nav .logo{
+    color:var(--cream);
+    font-size:1.3rem;
+    font-weight:bold;
+    letter-spacing:1px;
+  }
+  nav .logo span{color:var(--sand);}
+  nav ul{list-style:none; display:flex; gap:25px;}
+  nav ul li a{
+    color:var(--cream);
+    text-decoration:none;
+    font-weight:500;
+    transition:color .3s;
+    position: relative;
+  }
+  nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--sand);
+    transition: width 0.3s ease;
+  }
+  nav ul li a:hover{color:var(--sand);}
+  nav ul li a:hover::after { width: 100%; }
+
+  /* ---------- HERO / SPLASH ---------- */
+  .hero{
+    height:100vh;
+    background:
+      linear-gradient(135deg, rgba(45,80,22,.7), rgba(31,42,26,.5)),
+      url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600') center/cover no-repeat;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    color:var(--cream);
+    position:relative;
+  }
+  .hero-content h1{
+    font-size:clamp(2rem, 5vw, 4rem);
+    margin-bottom:15px;
+    text-shadow:2px 2px 8px rgba(0,0,0,.5);
+    animation:fadeDown 1.2s ease;
+  }
+  .hero-content p{
+    font-size:clamp(1rem, 2vw, 1.3rem);
+    max-width:700px;
+    margin:0 auto 25px;
+    animation:fadeUp 1.2s ease .3s backwards;
+  }
+  .hero-content .btn{
+    display:inline-block;
+    padding:12px 32px;
+    background:var(--sand);
+    color:var(--ink);
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+    transition:transform .3s, box-shadow .3s;
+    animation:fadeUp 1.2s ease .6s backwards;
+  }
+  .hero-content .btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(212,165,116,.5);
+  }
+  .scroll-indicator{
+    position:absolute; bottom:30px; left:50%;
+    transform:translateX(-50%);
+    color:var(--cream);
+    font-size:1.5rem;
+    animation:bounce 2s infinite;
+  }
+
+  /* ---------- MID-PAGE SPLASH ---------- */
+  .splash-section {
+    position: relative;
+    height: 60vh;
+    min-height: 400px;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--cream);
+  }
+  .splash-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(45,80,22,0.85), rgba(122,176,74,0.7));
+  }
+  .splash-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    max-width: 800px;
+  }
+  .splash-content h2 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+  }
+  .splash-content p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    opacity: 0.95;
+  }
+
+  /* ---------- SECTION TITLE ---------- */
+  .section-title{
+    text-align:center;
+    padding:80px 20px 30px;
+  }
+  .section-title h2{
+    font-size:2.5rem;
+    color:var(--forest);
+    margin-bottom:10px;
+    position:relative;
+    display:inline-block;
+  }
+  .section-title h2::after{
+    content:'';
+    display:block;
+    width:60px; height:4px;
+    background:var(--sand);
+    margin:10px auto 0;
+    border-radius:2px;
+  }
+  .section-title p{color:var(--earth); font-size:1.05rem; max-width: 600px; margin: 0 auto;}
+
+  /* ---------- FILTERS ---------- */
+  .filters{
+    display:flex; justify-content:center; flex-wrap:wrap;
+    gap:12px;
+    padding:10px 20px 40px;
+  }
+  .filter-btn{
+    padding:10px 22px;
+    background:transparent;
+    border:2px solid var(--leaf);
+    color:var(--forest);
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:600;
+    transition:all .3s;
+  }
+  .filter-btn:hover, .filter-btn.active{
+    background:var(--leaf);
+    color:var(--cream);
+    transform:translateY(-2px);
+    box-shadow:0 6px 15px rgba(74,124,46,.4);
+  }
+
+  /* ---------- GALLERY GRID ---------- */
+  .gallery{
+    max-width:1300px;
+    margin:0 auto;
+    padding:0 20px 80px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+    gap:20px;
+  }
+  .gallery-item{
+    position:relative;
+    border-radius:15px;
+    overflow:hidden;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+    aspect-ratio:4/3;
+    transition:transform .4s, box-shadow .4s;
+  }
+  .gallery-item img{
+    width:100%; height:100%;
+    object-fit:cover;
+    transition:transform .6s ease;
+  }
+  .gallery-item:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+  }
+  .gallery-item:hover img{transform:scale(1.1);}
+  .gallery-item .overlay{
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(45,80,22,.9) 0%, transparent 60%);
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:20px;
+    color:var(--cream);
+    opacity:0;
+    transition:opacity .4s;
+  }
+  .gallery-item:hover .overlay{opacity:1;}
+  .overlay h3{font-size:1.2rem; margin-bottom:5px;}
+  .overlay span{
+    font-size:.85rem;
+    background:var(--sand);
+    color:var(--ink);
+    padding:3px 10px;
+    border-radius:12px;
+    display:inline-block;
+    width:fit-content;
+  }
+  .gallery-item .zoom-icon{
+    position:absolute; top:15px; right:15px;
+    width:40px; height:40px;
+    background:rgba(255,255,255,.9);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--forest);
+    font-size:1.2rem;
+    opacity:0;
+    transform:scale(0);
+    transition:all .4s;
+  }
+  .gallery-item:hover .zoom-icon{opacity:1; transform:scale(1);}
+
+  /* ---------- QUOTE SLIDESHOW SECTION ---------- */
+  .quote-slideshow {
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .slide-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out, transform 8s ease;
+    transform: scale(1);
+  }
+  .slide-bg.active {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+  .quote-container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 800px;
+    padding: 40px;
+    background: rgba(45, 80, 22, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(212, 165, 116, 0.3);
+    color: var(--cream);
+    margin: 20px;
+    box-shadow: var(--shadow);
+  }
+  .quote-icon {
+    font-size: 3rem;
+    color: var(--sand);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .quote-text {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-style: italic;
+    margin-bottom: 20px;
+    line-height: 1.4;
+    min-height: 80px;
+    transition: opacity 0.5s ease;
+  }
+  .quote-author {
+    font-size: 1.1rem;
+    color: var(--sand);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .slide-dots {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 3;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(245, 241, 232, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .dot.active {
+    background: var(--sand);
+    transform: scale(1.2);
+  }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{
+    position:fixed; inset:0;
+    background:rgba(0,0,0,.92);
+    display:none;
+    align-items:center; justify-content:center;
+    z-index:2000;
+    padding:20px;
+    animation:fadeIn .3s;
+  }
+  .lightbox.active{display:flex;}
+  .lightbox img{
+    max-width:90%; max-height:85vh;
+    border-radius:10px;
+    box-shadow:0 0 50px rgba(212,165,116,.3);
+  }
+  .lightbox .caption{
+    position:absolute; bottom:30px; left:50%;
+    transform:translateX(-50%);
+    color:var(--cream);
+    text-align:center;
+    background:rgba(45,80,22,.8);
+    padding:10px 25px;
+    border-radius:25px;
+  }
+  .lightbox .close,
+  .lightbox .prev,
+  .lightbox .next{
+    position:absolute;
+    background:var(--sand);
+    color:var(--ink);
+    border:none;
+    width:50px; height:50px;
+    border-radius:50%;
+    font-size:1.5rem;
+    cursor:pointer;
+    transition:transform .3s, background .3s;
+  }
+  .lightbox .close{top:25px; right:25px;}
+  .lightbox .prev{left:25px; top:50%; transform:translateY(-50%);}
+  .lightbox .next{right:25px; top:50%; transform:translateY(-50%);}
+  .lightbox .close:hover,
+  .lightbox .prev:hover,
+  .lightbox .next:hover{
+    background:var(--cream);
+    transform:scale(1.1);
+  }
+  .lightbox .prev:hover,
+  .lightbox .next:hover{transform:translateY(-50%) scale(1.1);}
+
+  /* ---------- EXPANDED FOOTER ---------- */
+  footer {
+    position: relative;
+    background: linear-gradient(135deg, rgba(45,80,22,0.92), rgba(31,42,26,0.96)), 
+                url('https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=1600') center/cover no-repeat;
+    color: var(--cream);
+    padding: 80px 20px 30px;
+    font-size: 0.95rem;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 50px;
+  }
+  .footer-col h3 {
+    color: var(--sand);
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+  }
+  .footer-col h3::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: var(--lime);
+    margin-top: 8px;
+    border-radius: 2px;
+  }
+  .footer-col p {
+    margin-bottom: 15px;
+    opacity: 0.9;
+    line-height: 1.7;
+  }
+  .footer-links {
+    list-style: none;
+  }
+  .footer-links li {
+    margin-bottom: 12px;
+  }
+  .footer-links a {
+    color: var(--cream);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .footer-links a:hover {
+    color: var(--sand);
+    transform: translateX(5px);
+  }
+  .footer-links a::before {
+    content: '🌿';
+    font-size: 0.8rem;
+  }
+  .newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .newsletter-form input {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(245, 241, 232, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--cream);
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+  .newsletter-form input::placeholder {
+    color: rgba(245, 241, 232, 0.6);
+  }
+  .newsletter-form input:focus {
+    border-color: var(--sand);
+    background: rgba(255, 255, 255, 0.15);
+  }
+  .newsletter-form button {
+    padding: 12px;
+    background: var(--sand);
+    color: var(--ink);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .newsletter-form button:hover {
+    background: var(--lime);
+    color: var(--cream);
+    transform: translateY(-2px);
+  }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 30px;
+    border-top: 1px solid rgba(245, 241, 232, 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+  .social-icons {
+    display: flex;
+    gap: 15px;
+  }
+  .social-icons a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(245, 241, 232, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+  }
+  .social-icons a:hover {
+    background: var(--sand);
+    color: var(--ink);
+    transform: translateY(-3px);
+  }
+  footer span { color: var(--sand); }
+
+  /* ---------- SCROLL REVEAL ANIMATIONS ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---------- ANIMATIONS ---------- */
+  @keyframes fadeDown{from{opacity:0; transform:translateY(-30px);} to{opacity:1; transform:translateY(0);}}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(30px);} to{opacity:1; transform:translateY(0);}}
+  @keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+  @keyframes bounce{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,-15px);}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:700px){
+    nav{padding:12px 20px;}
+    nav ul{gap:15px; font-size:.9rem;}
+    .gallery{grid-template-columns:repeat(auto-fill, minmax(160px,1fr)); gap:12px;}
+    .section-title h2{font-size:1.8rem;}
+    .splash-section { background-attachment: scroll; } /* Better mobile performance */
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="logo">MFANGANO <span>CYDC</span></div>
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#gallery" style="color:var(--sand);">Gallery</a></li>
+    <li><a href="#inspiration">Inspiration</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO SPLASH -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Our Environmental Gallery</h1>
+    <p>Capturing the beauty of Mfangano Island, Lake Victoria, and the community-led conservation efforts of CYDC.</p>
+    <a href="#gallery" class="btn">Explore Photos</a>
+  </div>
+  <div class="scroll-indicator">▼</div>
+</section>
+
+<!-- MID-PAGE SPLASH 1 -->
+<section class="splash-section reveal" style="background-image: url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1600');">
+  <div class="splash-content">
+    <h2>Protecting Our Natural Heritage</h2>
+    <p>Every tree planted, every shoreline cleaned, and every community educated brings us closer to a sustainable future for Lake Victoria.</p>
+    <a href="#gallery" class="btn">See Our Impact</a>
+  </div>
+</section>
+
+<!-- SECTION TITLE -->
+<div class="section-title reveal" id="gallery">
+  <h2>Photo Gallery</h2>
+  <p>Moments from our environmental journey, captured by our team and community members.</p>
+</div>
+
+<!-- FILTERS -->
+<div class="filters reveal">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="landscape">Landscape</button>
+  <button class="filter-btn" data-filter="wildlife">Wildlife</button>
+  <button class="filter-btn" data-filter="community">Community</button>
+  <button class="filter-btn" data-filter="conservation">Conservation</button>
+</div>
+
+<!-- GALLERY GRID -->
+<div class="gallery reveal" id="galleryGrid">
+  <!-- Items injected by JS -->
+</div>
+
+<!-- QUOTE SLIDESHOW SECTION -->
+<section class="quote-slideshow reveal" id="inspiration">
+  <div class="slide-bg active" style="background-image: url('https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=1600');"></div>
+  <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600');"></div>
+  <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1473773508845-188df298d2d1?w=1600');"></div>
+  
+  <div class="quote-container">
+    <div class="quote-icon">❝</div>
+    <p class="quote-text" id="quoteText">The Earth is what we all have in common.</p>
+    <p class="quote-author" id="quoteAuthor">— Wendell Berry</p>
+  </div>
+  
+  <div class="slide-dots" id="slideDots">
+    <div class="dot active" data-index="0"></div>
+    <div class="dot" data-index="1"></div>
+    <div class="dot" data-index="2"></div>
+  </div>
+</section>
+
+<!-- MID-PAGE SPLASH 2 (CALL TO ACTION) -->
+<section class="splash-section reveal" style="background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1600');">
+  <div class="splash-content">
+    <h2>Join the Movement</h2>
+    <p>Change begins with a single step. Partner with us, volunteer your time, or support our initiatives to keep Mfangano Island thriving.</p>
+    <a href="#contact" class="btn">Get Involved Today</a>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="close" onclick="closeLightbox()">✕</button>
+  <button class="prev" onclick="changeImage(-1)">‹</button>
+  <img id="lightboxImg" src="" alt="">
+  <button class="next" onclick="changeImage(1)">›</button>
+  <div class="caption" id="lightboxCaption"></div>
+</div>
+
+<!-- EXPANDED FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h3>Mfangano CYDC</h3>
+      <p>Empowering communities and preserving the natural beauty of Mfangano Island and Lake Victoria through sustainable environmental action.</p>
+      <p>📍 Mfangano Island, Lake Victoria, Kenya</p>
+    </div>
+    
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul class="footer-links">
+        <li><a href="#">About Our Mission</a></li>
+        <li><a href="#gallery">Photo Gallery</a></li>
+        <li><a href="#">Volunteer Opportunities</a></li>
+        <li><a href="#">Donate to the Cause</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-col">
+      <h3>Contact Us</h3>
+      <p>📧 info@mfanganocydc.org</p>
+      <p>📞 +254 700 123 456</p>
+      <p>🕒 Mon - Fri: 8:00 AM - 5:00 PM</p>
+    </div>
+    
+    <div class="footer-col">
+      <h3>Stay Updated</h3>
+      <p>Subscribe to our newsletter for the latest conservation updates and community stories.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    <p>© 2026 <span>Mfangano CYDC Environmental</span> — Preserving Nature, Empowering Communities</p>
+    <div class="social-icons">
+      <a href="#" title="Facebook">f</a>
+      <a href="#" title="Twitter">𝕏</a>
+      <a href="#" title="Instagram">📷</a>
+      <a href="#" title="YouTube">▶</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ---------- GALLERY DATA ---------- */
+  const photos = [
+    {src:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800', title:'Mfangano Sunrise', cat:'landscape'},
+    {src:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800', title:'Island Forest', cat:'landscape'},
+    {src:'https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=800', title:'Lake Victoria View', cat:'landscape'},
+    {src:'https://images.unsplash.com/photo-1535338454528-1b5c8e9b1e8c?w=800', title:'Fish Eagle', cat:'wildlife'},
+    {src:'https://images.unsplash.com/photo-1564349683136-77e08dba1ef1?w=800', title:'Hippos at Dusk', cat:'wildlife'},
+    {src:'https://images.unsplash.com/photo-1549366021-9f761d450685?w=800', title:'Wetland Birds', cat:'wildlife'},
+    {src:'https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800', title:'Community Tree Planting', cat:'community'},
+    {src:'https://images.unsplash.com/photo-1593113630400-ea4288922497?w=800', title:'Youth Clean-Up Drive', cat:'community'},
+    {src:'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800', title:'Education Outreach', cat:'community'},
+    {src:'https://images.unsplash.com/photo-1473773508845-188df298d2d1?w=800', title:'Mangrove Restoration', cat:'conservation'},
+    {src:'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800', title:'Solar Initiative', cat:'conservation'},
+    {src:'https://images.unsplash.com/photo-1569163139394-de4798aa62b6?w=800', title:'Water Purification', cat:'conservation'}
+  ];
+
+  /* ---------- RENDER GALLERY ---------- */
+  const grid = document.getElementById('galleryGrid');
+  function renderGallery(filter='all'){
+    grid.innerHTML = '';
+    const list = filter==='all' ? photos : photos.filter(p=>p.cat===filter);
+    list.forEach((p,i)=>{
+      const div = document.createElement('div');
+      div.className = 'gallery-item reveal';
+      div.dataset.index = photos.indexOf(p);
+      div.innerHTML = `
+        <img src="${p.src}" alt="${p.title}" loading="lazy">
+        <div class="zoom-icon">🔍</div>
+        <div class="overlay">
+          <h3>${p.title}</h3>
+          <span>${p.cat}</span>
+        </div>
+      `;
+      div.addEventListener('click', ()=>openLightbox(photos.indexOf(p)));
+      grid.appendChild(div);
+    });
+    // Re-trigger reveal for new items
+    setTimeout(checkReveal, 100);
+  }
+  renderGallery();
+
+  /* ---------- FILTERS ---------- */
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGallery(btn.dataset.filter);
+    });
+  });
+
+  /* ---------- LIGHTBOX ---------- */
+  let currentIndex = 0;
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCaption');
+
+  function openLightbox(i){
+    currentIndex = i;
+    lbImg.src = photos[i].src;
+    lbCap.textContent = photos[i].title;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('active');
+    document.body.style.overflow = 'auto';
+  }
+  function changeImage(dir){
+    currentIndex = (currentIndex + dir + photos.length) % photos.length;
+    lbImg.src = photos[currentIndex].src;
+    lbCap.textContent = photos[currentIndex].title;
+  }
+  document.addEventListener('keydown', e=>{
+    if(!lightbox.classList.contains('active')) return;
+    if(e.key==='Escape') closeLightbox();
+    if(e.key==='ArrowLeft') changeImage(-1);
+    if(e.key==='ArrowRight') changeImage(1);
+  });
+  lightbox.addEventListener('click', e=>{
+    if(e.target===lightbox) closeLightbox();
+  });
+
+  /* ---------- QUOTE SLIDESHOW LOGIC ---------- */
+  const quotes = [
+    { text: "The Earth is what we all have in common.", author: "Wendell Berry" },
+    { text: "In every walk with nature, one receives far more than he seeks.", author: "John Muir" },
+    { text: "Conservation is a state of harmony between men and land.", author: "Aldo Leopold" }
+  ];
+  const slideBgs = document.querySelectorAll('.slide-bg');
+  const dots = document.querySelectorAll('.dot');
+  const quoteText = document.getElementById('quoteText');
+  const quoteAuthor = document.getElementById('quoteAuthor');
+  let currentSlide = 0;
+
+  function changeSlide(index) {
+    // Remove active classes
+    slideBgs[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    
+    // Update index
+    currentSlide = index;
+    
+    // Add active classes
+    slideBgs[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+    
+    // Fade text transition
+    quoteText.style.opacity = 0;
+    quoteAuthor.style.opacity = 0;
+    
+    setTimeout(() => {
+      quoteText.textContent = quotes[currentSlide].text;
+      quoteAuthor.textContent = `— ${quotes[currentSlide].author}`;
+      quoteText.style.opacity = 1;
+      quoteAuthor.style.opacity = 1;
+    }, 500);
+  }
+
+  // Auto-advance slideshow
+  setInterval(() => {
+    let nextSlide = (currentSlide + 1) % quotes.length;
+    changeSlide(nextSlide);
+  }, 6000);
+
+  // Dot click handlers
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      changeSlide(parseInt(dot.dataset.index));
+    });
+  });
+
+  /* ---------- SCROLL REVEAL ANIMATION ---------- */
+  function checkReveal() {
+    const reveals = document.querySelectorAll('.reveal');
+    const windowHeight = window.innerHeight;
+    const elementVisible = 100;
+
+    reveals.forEach((reveal) => {
+      const elementTop = reveal.getBoundingClientRect().top;
+      if (elementTop < windowHeight - elementVisible) {
+        reveal.classList.add('active');
+      }
+    });
+  }
+  window.addEventListener('scroll', checkReveal);
+  checkReveal(); // Initial check
+
+  /* ---------- NAVBAR SCROLL EFFECT ---------- */
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  });
+</script>
+</body>
+</html>
